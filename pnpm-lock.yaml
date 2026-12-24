@@ -12,8 +12,8 @@ importers:
         specifier: 0.4.0
         version: 0.4.0
       '@ohnejs/cms':
-        specifier: 0.7.3
-        version: 0.7.3(ohnejs@0.5.0)
+        specifier: 0.7.4
+        version: 0.7.4(ohnejs@0.5.0)
       '@types/node':
         specifier: 26.0.0
         version: 26.0.0
@@ -707,11 +707,11 @@ packages:
     resolution: {integrity: sha512-4vgN1PAKpk3nps+uVuRfPvfYg95x4Mq7rQZG/DTHqcWNPjvDB6OBo1Lg8BDfLenjY66csMxGug2Gh+vxPynnRA==}
     engines: {node: '>=20.0.0'}
 
-  '@ohnejs/cms@0.7.3':
-    resolution: {integrity: sha512-W3mGah0ECo6N17sfasEqWPTuGSO9HMUg/wpI+ATi8pcs54V79CwSyA+cWtF7hbbwC6tVJMYF0/IKKhpUIXM0cA==}
+  '@ohnejs/cms@0.7.4':
+    resolution: {integrity: sha512-ycG62GI8vyTCh/ZCDm0GyE3CrP2OihTUyvn3gu/vv8iwjvOJ6No7RSNTZs9ZtEH4g5HiA+OFx8Ceuacn2RFhDw==}
     engines: {node: '>=26.0.0'}
     peerDependencies:
-      ohnejs: '>=0.8.0 <0.12.0-0'
+      ohnejs: '>=0.8.0 <0.13.0-0'
 
   '@oxc-project/types@0.155.0':
     resolution: {integrity: sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==}
@@ -5683,7 +5683,7 @@ snapshots:
 
   '@ohnejs/client@0.4.0': {}
 
-  '@ohnejs/cms@0.7.3(ohnejs@0.5.0)':
+  '@ohnejs/cms@0.7.4(ohnejs@0.5.0)':
     dependencies:
       ohnejs: 0.5.0
 
