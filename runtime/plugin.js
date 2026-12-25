@@ -46,7 +46,9 @@ export default defineNuxtPlugin({
       const router = useRouter();
       watchReplace(router);
       // The page being left still renders until the next one resolves, so it keeps its entry.
-      router.afterEach((to, from) => {
+      router.afterEach((to, from, failure) => {
+        // A cancelled navigation can end after the one that overtook it, whose page must stay.
+        if (failure) return;
         const kept = new Set([addressOf(to), addressOf(from)]);
         for (const address of Object.keys(pages.value)) {
           if (!kept.has(address)) delete pages.value[address];

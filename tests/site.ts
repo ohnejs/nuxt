@@ -750,6 +750,19 @@ export function suite(app: string) {
     );
   });
 
+  test('a page stays when a navigation it overtook ends', async () => {
+    await open('/contact');
+    await browser.evaluate(
+      `void ${nuxt}.$router.push('/slow').then((failure) => (window.overtaken = failure?.type))`,
+    );
+    await sleep(200);
+    await browser.evaluate(`${nuxt}.$router.push('/about')`);
+    await browser.until(`${text('h1')} === 'about'`);
+    await browser.until('window.overtaken === 8');
+    assert.equal(await browser.evaluate(text('h1')), 'about');
+    assert.equal(await browser.evaluate(text('header')), 'layout:en:/about');
+  });
+
   test('a list reads its next page through the site, and a layout follows the locale', async () => {
     api.requests.length = 0;
     await open('/posts');
