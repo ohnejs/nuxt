@@ -61,7 +61,8 @@ export function useOhnePage() {
 export function useOhneToken() {
   const request = useRequestURL();
   // An error page renders at Nuxt's own error route, while the server's context holds the visited one.
-  const url = new URL(useNuxtApp().ssrContext?.url ?? request.href, request);
+  const visited = useNuxtApp().ssrContext?.url ?? request.href;
+  const url = new URL(visited.replace(/^[/\\]+/, '/'), request);
   return useState('ohne:token', () => url.searchParams.get('ohne-preview') || undefined);
 }
 

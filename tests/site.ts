@@ -227,6 +227,10 @@ export function suite(app: string) {
     assert.doesNotMatch(html, /rel="canonical"/);
   });
 
+  test('a path of only slashes is no server error', async () => {
+    assert.ok((await get('//')).response.status < 500);
+  });
+
   test('an API failure is a `502` error, never an empty page, resolving once', async () => {
     const { response, html, hits } = await get('/boom');
     assert.equal(response.status, 502);

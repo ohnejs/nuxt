@@ -190,7 +190,7 @@ export async function startAPI(preview: string) {
     const path = url.searchParams.get('path')!;
     const token = request.headers['ohne-preview'] as string | undefined;
     hits.push({ path, token });
-    const { pathname, search } = new URL(path, 'http://site');
+    const { pathname, search } = new URL(`http://site${path}`);
     const privately = { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex' };
     const json = (value: object) =>
       send(200, 'application/json', JSON.stringify(value), token ? privately : {});
